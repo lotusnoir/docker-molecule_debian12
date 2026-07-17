@@ -1,4 +1,4 @@
-FROM debian:12
+FROM debian:12.15
 LABEL maintainer="lotusnoir"
 
 ARG container=docker
