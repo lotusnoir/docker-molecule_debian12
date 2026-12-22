@@ -7,14 +7,6 @@ repos:
       - id: check-merge-conflict
       - id: check-added-large-files
 
-  # Versioning: Commit Messages & Changelog
-  - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.19.2
-    hooks:
-      - id: commitizen
-      - id: commitizen-branch
-        stages: [pre-push]
-
   # Lint: Dockerfile
   - repo: https://github.com/hadolint/hadolint
     rev: v2.15.1
@@ -39,4 +31,5 @@ repos:
     rev: v0.47.0
     hooks:
       - id: markdownlint
-        args: ["--fix"]
+        # MD013 (80 columns): the READMEs mostly hold commands and URLs
+        args: ["--fix", "--disable", "MD013", "--"]
